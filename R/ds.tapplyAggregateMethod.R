@@ -108,6 +108,13 @@
 #'   checks = FALSE,
 #'   datasources = cur_conn
 #' )
+#' res <- ds.tapplyAggregateMethod(
+#'   X.name = "pooled$LAB_TRIG",
+#'   INDEX.names = c("pooled$GENDER","pooled$PM_BMI_CATEGORICAL"),
+#'   FUN.name = "meanDS",
+#'   checks = FALSE,
+#'   datasources = cur_conn
+#' )
 #' #poolMeanDS(res) gives wrong results but should return an error, because the structure is not as expected
 #' poolDS(res)
 #'
