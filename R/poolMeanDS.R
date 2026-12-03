@@ -80,7 +80,10 @@ poolMeanDS <- function(server_results) {
   # If not everything is malformed...
   if (length(server_results_ok) > 0L) {
     DT <- data.table::rbindlist(server_results_ok, idcol = "server", fill = TRUE)
-
+    # server <-  names(server_results_ok)
+    # DT2 <- cbind( server, do.call(rbind, server_results_ok) )
+    # DT2 <- lapply(server_results_ok, function(srv) data.table::rbindlist(srv, idcol = "server", fill = TRUE))
+    #
     # Drop invalid analyses
     DT_valid <- DT[grepl("^VALID", DT$ValidityMessage) & !is.na(DT$Nvalid) & DT$Nvalid > 0L]
 
@@ -106,11 +109,37 @@ poolMeanDS <- function(server_results) {
   }
 
   # Return pooled result
-  list(
-    EstimatedMean = stats::weighted.mean(DT_valid$EstimatedMean, DT_valid$Nvalid, na.rm = TRUE),
-    Nmissing = sum(DT_valid$Nmissing, na.rm = TRUE),
-    Nvalid   = sum(DT_valid$Nvalid,   na.rm = TRUE),
-    Ntotal   = sum(DT_valid$Ntotal,   na.rm = TRUE),
-    ValidityMessage = PoolValidityMessage
+  # list(
+  #   EstimatedMean = stats::weighted.mean(DT_valid$EstimatedMean, DT_valid$Nvalid, na.rm = TRUE),
+  #   Nmissing = sum(DT_valid$Nmissing, na.rm = TRUE),
+  #   Nvalid   = sum(DT_valid$Nvalid,   na.rm = TRUE),
+  #   Ntotal   = sum(DT_valid$Ntotal,   na.rm = TRUE),
+  #   ValidityMessage = PoolValidityMessage
+  # )
+
+  pooled <- list(
+    pooled = lapply(
+      names(server_results_ok[[1]]),
+      function(x) {
+        z <- lapply(server_results_ok, `[[`, x)
+
+        nvalid <- vapply(z, `[[`, numeric(1), "Nvalid")
+
+        list(
+          EstimatedMean = weighted.mean(
+            vapply(z, `[[`, numeric(1), "EstimatedMean"),
+            w = nvalid
+          ),
+          Nmissing = sum(vapply(z, `[[`, numeric(1), "Nmissing")),
+          Nvalid   = sum(nvalid),
+          Ntotal   = sum(vapply(z, `[[`, numeric(1), "Ntotal")),
+          ValidityMessage = "VALID ANALYSIS"
+        )
+      }
+    )
   )
+
+  names(pooled$pooled) <- names(server_results_ok[[1]])
+
+  pooled
 }

@@ -75,6 +75,28 @@ data('CNSIM2')
 dslite.server1 <- DSLite::newDSLiteServer(tables=list(table1=CNSIM1))
 dslite.server2 <- DSLite::newDSLiteServer(tables=list(table2=CNSIM2))
 
+allowed.functions <- c(
+"base::length",
+"dsBase::corDS",
+"dsBase::covDS",
+"dsBase::rowColCalcDS",
+"dsBase::meanDS",
+"dsBase::meanSdGpDS",
+"dsBase::varDS",
+"dsBase::histogramDS1",
+"dsBase::histogramDS2",
+"dsBase::quantileMeanDS",
+"dsBase::numNaDS",
+"dsBase::table1DDS",
+"dsBase::boxPlotGG_data_Treatment_numericDS",
+"dsBase::boxPlotGGDS",
+"dsBase::isValidDS",
+"dsBase::classDS"
+)
+
+dslite.server1$option("applyDS.allowed.functions", allowed.functions)
+dslite.server2$option("applyDS.allowed.functions", allowed.functions)
+
 #dslite.server1$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
 #dslite.server2$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
 
@@ -97,6 +119,7 @@ ds.tapplyAggregateMethod(
   datasources = cur_conn
 )
 
+require(dsApplyClient)
 # stratified
 ds.tapplyAggregateMethod(
   X.name = "pooled$LAB_TRIG",
