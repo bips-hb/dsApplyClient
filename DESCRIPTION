@@ -1,7 +1,7 @@
 Package: dsApplyClient
 Type: Package
 Title: Client-Side Interface for dsApply
-Version: 0.1.0
+Version: 1.0.0
 Authors@R: c(
     person(
       "Andreas", "Mändle",
