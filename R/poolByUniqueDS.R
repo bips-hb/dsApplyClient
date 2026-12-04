@@ -1,17 +1,22 @@
-#' Pool DataSHIELD missing-value counts across servers
+#' Pool results across DataSHIELD servers by returning unique values
 #'
-#' Returns the unique values of e.g. \code{dsBase::classDS} across multiple servers.
+#' Returns the unique values of e.g. \code{dsBase::classDS} across multiple
+#' DataSHIELD servers. Useful to verify that all servers agree on a single
+#' class or to collect all distinct values returned by any server.
 #'
-#' @param server_results Non-empty list of numeric vectors (length 1),
-#'   each giving the number of missing values on a server.
+#' @param server_results A list; each element is a scalar value (or short
+#'   vector) returned by a server-side function, e.g. a class name string.
 #'
-#' @return Numeric scalar: total number of missing values.
+#' @return A vector of unique values across all server results.
 #'
 #' @examples
-#' res <- list(server1 = "numeric", server2 = "numeric", server3 = "categorical")
-#' poolByUniqueDS(res)
+#' res <- list(server1 = "numeric", server2 = "numeric", server3 = "numeric")
+#' poolByUniqueDS(res)   # returns "numeric"
+#'
+#' res2 <- list(server1 = "numeric", server2 = "factor")
+#' poolByUniqueDS(res2)  # returns c("numeric", "factor")
 #'
 #' @export
-poolByUniqueDS <- function(server_results){
-  unique(unlist(server_results), na.rm=na.rm)
+poolByUniqueDS <- function(server_results) {
+  unique(unlist(server_results))
 }
