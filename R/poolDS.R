@@ -1,195 +1,22 @@
-poolDSOLDVERSION <- function(res,
-                   poolFuns = list(
-                     MeanDS = "poolMeanDS",  # attention, lhs starts with capital letter!!!!
-                     VarDS  = "poolVarDS",
-                     QuantileMeanDS = "poolQuantileMeanDS",
-                     NumNaDS = "poolNumNaDS",
-                     HistogramDS1 = "poolHistogramDS1",
-                     HistogramDS2 = "poolHistogramDS2",
-                     Table1DDS = "poolTable1DDS",
-                     IsValidDS = "poolIsValidDS"
-                   )) {
+#' Pool server results
+#'
+#' Applies pooling functions to results returned by DataSHIELD servers.
+#' The result is returned in a list element named \code{pooled}.
+#'
+#' @param res A non-empty list of server results to pool.
+#' @param poolFuns A named list mapping result names to pooling functions.
+#'   By default, the package's standard pooling functions are used.
+#' @param extras A named list specifying additional result components
+#'   required by pooling functions.
+#'
+#' @return A list containing a \code{pooled} element with the pooled results.
+#' @seealso \code{\link{poolMeanDS}}, \code{\link{poolVarDS}}
+#' @name pool
+#' @export
+NULL
 
-  stopifnot(is.list(res), length(res) > 0)
-
-  resolve_fun <- function(f) {
-    if (is.function(f)) return(f)
-    get(f, mode = "function", inherits = TRUE)
-  }
-
-  is_leaf_result <- function(x) {
-    is.list(x) && any(names(x) %in% c(
-      "EstimatedMean", "Variance", "Sum", "SumOfSquares",
-      "Nvalid", "Nmissing", "Ntotal", "ValidityMessage"
-    ))
-  }
-
-  pool_one_method <- function(method_name, pool_fun) {
-    server_blocks <- lapply(res, `[[`, method_name)
-    server_blocks <- server_blocks[!vapply(server_blocks, is.null, logical(1))]
-
-    if (length(server_blocks) == 0) {
-      return(NULL)
-    }
-
-    ## Unstratified case:
-    ## res$server1$MeanDS$EstimatedMean, etc.
-    if (all(vapply(server_blocks, is_leaf_result, logical(1)))) {
-      return(pool_fun(server_blocks))
-    }
-
-    ## Stratified case:
-    ## res$server1$MeanDS$`pooled$GENDER.1`, etc.
-    strata <- unique(unlist(lapply(server_blocks, names), use.names = FALSE))
-
-    pooled_strata <- lapply(strata, function(stratum) {
-      x <- lapply(server_blocks, `[[`, stratum)
-      x <- x[!vapply(x, is.null, logical(1))]
-      pool_fun(x)
-    })
-
-    names(pooled_strata) <- strata
-    pooled_strata
-  }
-
-  out <- lapply(names(poolFuns), function(method_name) {
-    pool_fun <- resolve_fun(poolFuns[[method_name]])
-    pool_one_method(method_name, pool_fun)
-  })
-
-  names(out) <- names(poolFuns)
-  list(pooled = out[!vapply(out, is.null, logical(1))])
-}
-
-
-###############
-# neue version
-###############
-
-# poolDS <- function(
-#     res,
-#     poolFuns = list(
-#       MeanDS         = "poolMeanDS",
-#       VarDS          = "poolVarDS",
-#       QuantileMeanDS = "poolQuantileMeanDS",
-#       NumNaDS        = "poolBySumDS",
-#       HistogramDS1   = "poolHistogramDS1",
-#       HistogramDS2   = "poolHistogramDS2",
-#       Table1DDS      = "poolTable1DDS",
-#       IsValidDS      = "poolIsValidDS",
-#       Length         = "poolBySumDS"
-#     ),
-#     extras = list(
-#       poolQuantileMeanDS = c("Length", "NumNaDS")
-#     )
-# ) {
-#
-#   stopifnot(is.list(res), length(res) > 0L)
-#
-#   resolve_fun <- function(f) {
-#     if (is.function(f)) return(f)
-#     get(f, mode = "function", inherits = TRUE)
-#   }
-#
-#   fun_label <- function(f) {
-#     if (is.character(f)) f else deparse(substitute(f))
-#   }
-#
-#   is_leaf_result <- function(x) {
-#     !is.list(x) ||
-#       any(names(x) %in% c(
-#         "EstimatedMean", "Variance", "Sum", "SumOfSquares",
-#         "Nvalid", "Nmissing", "Ntotal", "ValidityMessage"
-#       ))
-#   }
-#
-#   get_server_method <- function(server, method) {
-#     res[[server]][[method]]
-#   }
-#
-#   get_strata <- function(method) {
-#     blocks <- lapply(names(res), get_server_method, method = method)
-#     blocks <- blocks[!vapply(blocks, is.null, logical(1))]
-#
-#     if (length(blocks) == 0L) return(character(0))
-#
-#     if (all(vapply(blocks, is_leaf_result, logical(1)))) {
-#       return(NA_character_)
-#     }
-#
-#     unique(unlist(lapply(blocks, names), use.names = FALSE))
-#   }
-#
-#   collect_values <- function(method, stratum = NA_character_) {
-#     vals <- lapply(names(res), function(server) {
-#       x <- res[[server]][[method]]
-#       if (is.null(x)) return(NULL)
-#
-#       if (is.na(stratum)) {
-#         x
-#       } else {
-#         x[[stratum]]
-#       }
-#     })
-#
-#     names(vals) <- names(res)
-#     vals[!vapply(vals, is.null, logical(1))]
-#   }
-#
-#   collect_extras <- function(extra_methods, stratum = NA_character_) {
-#     out <- lapply(extra_methods, function(method) {
-#       collect_values(method, stratum)
-#     })
-#
-#     names(out) <- extra_methods
-#     out
-#   }
-#
-#   pool_one <- function(method, pool_fun_spec) {
-#     pool_fun <- resolve_fun(pool_fun_spec)
-#
-#     pool_fun_name <- if (is.character(pool_fun_spec)) {
-#       pool_fun_spec
-#     } else {
-#       names(extras)[vapply(extras, identical, logical(1), pool_fun_spec)][1]
-#     }
-#
-#     extra_methods <- extras[[pool_fun_name]]
-#
-#     strata <- get_strata(method)
-#     if (length(strata) == 0L) return(NULL)
-#
-#     out <- lapply(strata, function(stratum) {
-#       vals <- collect_values(method, stratum)
-#
-#       if (length(vals) == 0L) return(NULL)
-#
-#       if (!is.null(extra_methods)) {
-#         ex <- collect_extras(extra_methods, stratum)
-#         pool_fun(vals, extras = ex)
-#       } else {
-#         pool_fun(vals)
-#       }
-#     })
-#
-#     if (length(strata) == 1L && is.na(strata)) {
-#       out[[1L]]
-#     } else {
-#       names(out) <- strata
-#       out
-#     }
-#   }
-#
-#   out <- lapply(names(poolFuns), function(method) {
-#     pool_one(method, poolFuns[[method]])
-#   })
-#
-#   names(out) <- names(poolFuns)
-#   list(pooled = out[!vapply(out, is.null, logical(1))])
-# }
-#
-#
-
+#' @rdname pool
+#' @export
 pool <- function(
     res,
     poolFuns = list(
@@ -445,6 +272,8 @@ pool <- function(
   list(pooled = out[!vapply(out, is.null, logical(1))])
 }
 
+#' @rdname pool
+#' @export
 poolDS <- function(
     res,
     poolFuns = list(

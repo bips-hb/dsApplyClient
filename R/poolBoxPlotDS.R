@@ -124,7 +124,7 @@ poolBoxPlot <- function(srv_res) {
 #' which box plots were computed. Optional \code{group} and \code{group2}
 #' columns are used for fill grouping and faceting, respectively.
 #'
-#' @param data An object of class \code{PooledBoxPlot} (which is a data frame
+#' @param x An object of class \code{PooledBoxPlot} (which is a data frame
 #'   or \code{data.table}) containing pooled box plot statistics as returned by
 #'   \code{poolBoxPlot}. Required columns are \code{x}, \code{ymin}, \code{lower},
 #'   \code{middle}, \code{upper}, and \code{ymax}. Optional columns are

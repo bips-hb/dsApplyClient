@@ -16,4 +16,16 @@ Description: Provides client-side functions for applying and aggregating
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.0
+Imports: 
+    base64enc,
+    data.table,
+    dsBaseClient,
+    DSI,
+    ggplot2,
+    graphics,
+    jsonlite,
+    methods
+Suggests: 
+    dsBase,
+    DSLite

@@ -119,7 +119,6 @@ ds.tapplyAggregateMethod(
   datasources = cur_conn
 )
 
-require(dsApplyClient)
 # stratified
 ds.tapplyAggregateMethod(
   X.name = "pooled$LAB_TRIG",
@@ -137,18 +136,17 @@ res <- ds.tapplyAggregateMethod(
   checks = FALSE,
   datasources = cur_conn
 )
+res <- ds.tapplyAggregateMethod(
+  X.name = "pooled$LAB_TRIG",
+  INDEX.names = c("pooled$GENDER","pooled$PM_BMI_CATEGORICAL"),
+  FUN.name = "meanDS",
+  checks = FALSE,
+  datasources = cur_conn
+)
 #poolMeanDS(res) gives wrong results but should return an error, because the structure is not as expected
 poolDS(res)
 
 lapply( res, function(x) {lapply(x, array2DF)}) # same output as ds.tapplyAggregateMethod with array2DF = TRUE
-
-res <- ds.tapplyAggregateMethod(
-  X.name = "pooled$LAB_TRIG",
-  INDEX.names = "pooled$GENDER",
-  FUN.name = "boxPlotGGDS",
-  checks = FALSE,
-  datasources = cur_conn
-)  # ERROR?
 }
 
 }

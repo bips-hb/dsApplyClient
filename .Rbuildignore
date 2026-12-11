@@ -3,3 +3,4 @@
 ^dev$
 ^\.releaserc\.json$
 ^NEWS\.md$
+^\.github$

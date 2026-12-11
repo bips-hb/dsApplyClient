@@ -7,17 +7,17 @@
 \method{plot}{dsPooledBoxPlot}(x, xlabel = NULL, ylabel = NULL, ...)
 }
 \arguments{
+\item{x}{An object of class \code{PooledBoxPlot} (which is a data frame
+or \code{data.table}) containing pooled box plot statistics as returned by
+\code{poolBoxPlot}. Required columns are \code{x}, \code{ymin}, \code{lower},
+\code{middle}, \code{upper}, and \code{ymax}. Optional columns are
+\code{group} and \code{group2}.}
+
 \item{xlabel}{Character string for the x-axis label. Default is
 \code{NULL}.}
 
 \item{ylabel}{Character string for the y-axis label. Default is
 \code{NULL}.}
-
-\item{data}{An object of class \code{PooledBoxPlot} (which is a data frame
-or \code{data.table}) containing pooled box plot statistics as returned by
-\code{poolBoxPlot}. Required columns are \code{x}, \code{ymin}, \code{lower},
-\code{middle}, \code{upper}, and \code{ymax}. Optional columns are
-\code{group} and \code{group2}.}
 }
 \value{
 A \code{ggplot} object.
