@@ -108,7 +108,7 @@ poolBoxPlot <- function(srv_res) {
 
   combined <- data.table::data.table(combined)
 
-  out <- dsBaseClient:::computeWeightedMeans(combined,
+  out <- .computeWeightedMeans(combined,
                        variables = c("ymin", "lower", "middle", "upper", "ymax"),
                        weight = "n",
                        by = group_vars)
