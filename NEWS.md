@@ -4,6 +4,16 @@
 ### Bug Fixes
 
 * add local internal helpers to replace dsBaseClient::: calls ([6b9fcf7](https://github.com/bips-hb/dsApplyClient/commit/6b9fcf754c8bd6b4118cee6497e1406c9ce78cf6))
+* declare package dependencies and namespace imports ([0358161](https://github.com/bips-hb/dsApplyClient/commit/035816134a48458867b08988a19ae5e4d0703c2a))
+* use local .computeWeightedMeans in poolBoxPlotDS ([2aefb41](https://github.com/bips-hb/dsApplyClient/commit/2aefb418c7f6dd47d25e616aac3791122b20fef0))
+* use local .isDefined and .checkClass in ds.tapplyAggregateMethod ([2ccf39a](https://github.com/bips-hb/dsApplyClient/commit/2ccf39afc76a2768f066de0662e08d880195daf5))
+
+## [1.0.1](https://github.com/bips-hb/dsApplyClient/compare/v1.0.0...v1.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* add local internal helpers to replace dsBaseClient::: calls ([6b9fcf7](https://github.com/bips-hb/dsApplyClient/commit/6b9fcf754c8bd6b4118cee6497e1406c9ce78cf6))
 * use local .computeWeightedMeans in poolBoxPlotDS ([2aefb41](https://github.com/bips-hb/dsApplyClient/commit/2aefb418c7f6dd47d25e616aac3791122b20fef0))
 * use local .isDefined and .checkClass in ds.tapplyAggregateMethod ([2ccf39a](https://github.com/bips-hb/dsApplyClient/commit/2ccf39afc76a2768f066de0662e08d880195daf5))
 
