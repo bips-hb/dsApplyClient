@@ -150,12 +150,12 @@ ds.tapplyAggregateMethod <- function(X.name,#=NULL,
   # ---- optional checks - the process stops and reports as soon as one check fails ----
   if(checks){
     # check if the input objects are defined in all the studies
-    dsBaseClient:::isDefined(datasources, X.name)
-    sapply(INDEX.names, function(x) dsBaseClient:::isDefined(datasources, x))
+    .isDefined(datasources, X.name)
+    sapply(INDEX.names, function(x) .isDefined(datasources, x))
 
     # check if the input objects are of the same class in all studies
-    type.X <- dsBaseClient:::checkClass(datasources, X.name)
-    type.INDICES <- lapply(INDEX.names, function(x) dsBaseClient:::checkClass(datasources, x))
+    type.X <- .checkClass(datasources, X.name)
+    type.INDICES <- lapply(INDEX.names, function(x) .checkClass(datasources, x))
 
     # the input objects must be atomic or a factor
     basic_types <- c("logical", "integer", "numeric", "complex", "character", "raw", "factor")
