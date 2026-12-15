@@ -39,9 +39,11 @@
 #'   \code{DSI::datashield.aggregate}.
 #'
 #' @examples
-#' if (require(DSLite) && require(dsBase)) {
-#' data('CNSIM1')
-#' data('CNSIM2')
+#' if (requireNamespace("DSLite", quietly = TRUE) &&
+#'     requireNamespace("dsBase", quietly = TRUE) &&
+#'     requireNamespace("dsApply", quietly = TRUE)) {
+#' data('CNSIM1', package = "DSLite")
+#' data('CNSIM2', package = "DSLite")
 #'
 #' # build a DSLite server with the datasets inside
 #' dslite.server1 <- DSLite::newDSLiteServer(tables=list(table1=CNSIM1))
@@ -80,14 +82,14 @@
 #'
 #' # do login and table assignment
 #' cur_conn <- DSI::datashield.login(logindata)
-#' datashield.assign.table(cur_conn, 'pooled', table = list(server1='table1', server2='table2'))
+#' DSI::datashield.assign.table(cur_conn, 'pooled', table = list(server1='table1', server2='table2'))
 #'
 #' # unstratified
 #' ds.tapplyAggregateMethod(
 #'   X.name = "pooled$LAB_TRIG",
 #'   FUN.name = "meanDS",
 #'   checks = FALSE,
-#'   array2DF = T,
+#'   array2DF = TRUE,
 #'   datasources = cur_conn
 #' )
 #'
@@ -97,7 +99,7 @@
 #'   INDEX.names = "pooled$GENDER",
 #'   FUN.name = c("meanDS","varDS"),
 #'   checks = FALSE,
-#'   array2DF = T,
+#'   array2DF = TRUE,
 #'   datasources = cur_conn
 #' )
 #'
@@ -115,15 +117,18 @@
 #'   checks = FALSE,
 #'   datasources = cur_conn
 #' )
-#' #poolMeanDS(res) gives wrong results but should return an error, because the structure is not as expected
+#' # poolMeanDS(res) would be wrong here: structure not as expected
 #' poolDS(res)
 #'
-#' lapply( res, function(x) {lapply(x, array2DF)}) # same output as ds.tapplyAggregateMethod with array2DF = TRUE
+#' lapply(res, function(x) lapply(x, array2DF)) # = array2DF = TRUE
+#'
+#' DSI::datashield.logout(cur_conn)
 #' }
 #'
 #' @export
 #' @importFrom DSI datashield.aggregate
 #' @importFrom methods is
+#' @importFrom DSI datashield.connections_find
 ds.tapplyAggregateMethod <- function(X.name,#=NULL,
                                      INDEX.names=NULL,
                                      FUN.name,#=NULL,

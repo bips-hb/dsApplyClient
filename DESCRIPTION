@@ -20,12 +20,16 @@ Config/roxygen2/version: 8.1.0
 Imports: 
     base64enc,
     data.table,
-    dsBaseClient,
     DSI,
     ggplot2,
     graphics,
     jsonlite,
-    methods
+    methods,
+    stats,
+    utils
 Suggests: 
     dsBase,
-    DSLite
+    DSLite,
+    dsApply
+Additional_repositories:
+    https://bips-hb.r-universe.dev

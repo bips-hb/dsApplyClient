@@ -124,15 +124,17 @@ poolBoxPlot <- function(srv_res) {
 #' which box plots were computed. Optional \code{group} and \code{group2}
 #' columns are used for fill grouping and faceting, respectively.
 #'
-#' @param x An object of class \code{PooledBoxPlot} (which is a data frame
-#'   or \code{data.table}) containing pooled box plot statistics as returned by
-#'   \code{poolBoxPlot}. Required columns are \code{x}, \code{ymin}, \code{lower},
-#'   \code{middle}, \code{upper}, and \code{ymax}. Optional columns are
-#'   \code{group} and \code{group2}.
+#' @param x An object of class \code{dsPooledBoxPlot} (a data frame or
+#'   \code{data.table}) as returned by \code{poolBoxPlot}. Required columns are
+#'   \code{variable}, \code{ymin}, \code{lower}, \code{middle}, \code{upper},
+#'   and \code{ymax}. Optional columns are \code{group} and \code{group2}.
+#' @param ... Currently ignored; for compatibility with the generic \code{plot}.
 #' @param xlabel Character string for the x-axis label. Default is
 #'   \code{NULL}.
 #' @param ylabel Character string for the y-axis label. Default is
 #'   \code{NULL}.
+#' @param ... Further arguments (currently ignored; present for consistency
+#'   with the generic \code{plot}).
 #'
 #' @return A \code{ggplot} object.
 #'
@@ -147,11 +149,10 @@ poolBoxPlot <- function(srv_res) {
 #' )
 #' class(pooled) <- c("dsPooledBoxPlot", class(pooled))
 #'
-#' plot.dsPooledBoxPlot(pooled)
 #' plot(pooled)
 #'
 #' @export
-#' @importFrom ggplot2 ggplot geom_boxplot aes facet_wrap scale_fill_brewer xlab ylab
+#' @importFrom ggplot2 ggplot geom_boxplot aes facet_wrap scale_fill_brewer xlab ylab .data
 plot.dsPooledBoxPlot <- function(x, xlabel = NULL, ylabel = NULL, ...) {
   data <- x
 
@@ -159,10 +160,12 @@ plot.dsPooledBoxPlot <- function(x, xlabel = NULL, ylabel = NULL, ...) {
   has_group2 <- "group2" %in% names(data)
 
   pl <- ggplot2::ggplot(data) +
-    ggplot2::geom_boxplot(stat = "identity", ggplot2::aes(x=variable, lower=lower,
-                                                          upper=upper, ymin=ymin,
-                                                          ymax=ymax, middle=middle,
-                                                          fill = if (!has_group1) NULL else group))
+    ggplot2::geom_boxplot(stat = "identity",
+                          ggplot2::aes(x=.data$variable, lower=.data$lower,
+                                      upper=.data$upper, ymin=.data$ymin,
+                                      ymax=.data$ymax, middle=.data$middle,
+                                      fill = .data$group # if (!has_group1) NULL else group
+                                      ))
   if (has_group2) pl <- pl + ggplot2::facet_wrap(~ group2)
   if (has_group1) pl <- pl + ggplot2::scale_fill_brewer(name = "Group")
   if (!is.null(xlabel)) pl <- pl + ggplot2::xlab(xlabel)

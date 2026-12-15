@@ -20,7 +20,8 @@ export(poolVarDS)
 export(preprocessBoxPlot)
 importFrom(DSI,
   datashield.aggregate,
-  datashield.assign.expr
+  datashield.assign.expr,
+  datashield.connections_find
 )
 importFrom(data.table,
   .SD,
@@ -28,6 +29,7 @@ importFrom(data.table,
   rbindlist
 )
 importFrom(ggplot2,
+  .data,
   aes,
   facet_wrap,
   geom_bar,
@@ -40,4 +42,11 @@ importFrom(ggplot2,
   ylab
 )
 importFrom(methods,is)
-importFrom(stats,weighted.mean)
+importFrom(stats,
+  setNames,
+  weighted.mean
+)
+importFrom(utils,
+  head,
+  tail
+)

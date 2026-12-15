@@ -26,6 +26,7 @@
 #' )
 #' poolQuantileMeanDS(quants, extras)
 #'
+#' @importFrom stats setNames
 #' @export
 poolQuantileMeanDS <- function(quants, extras) {
   if (!is.list(quants) || length(quants) == 0L) {

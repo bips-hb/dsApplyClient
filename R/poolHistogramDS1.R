@@ -82,6 +82,7 @@ poolHistogramDS1 <- function(ranges){
 #' graphics::plot(pooled$histObject, freq = FALSE,
 #'   xlab="my  data", main='Histogram of the pooled data')
 #'
+#' @importFrom stats setNames
 #' @export
 poolHistogramDS2 <- function(outputs){
 
@@ -256,7 +257,8 @@ plot.dsPooledHistogram <- function(x,
 #' histlist2plot(res)
 #'
 #' @export
-#' @importFrom ggplot2 ggplot aes geom_bar scale_fill_discrete guide_legend xlab ylab
+#' @importFrom ggplot2 ggplot aes geom_bar scale_fill_discrete guide_legend xlab ylab .data
+#' @importFrom utils head tail
 histlist2plot <- function(hist_list,
                           ycounts=FALSE, xlabel="mids", title="title") {
   # prepare data
@@ -278,10 +280,10 @@ histlist2plot <- function(hist_list,
  # the_data$mids <- as.factor(the_data$mids)
 
   # plot data
-
-  type <- if (ycounts) counts else density
   pl <- ggplot2::ggplot(the_data,
-                        ggplot2::aes(x = mids, y = if (ycounts) counts else density, fill=group
+                        ggplot2::aes(x = .data$mids,
+                                     y = .data[[if (ycounts) "counts" else "density"]],
+                                     fill=.data$group            #   ggplot2::aes(x = mids, y = if (ycounts) counts else density, fill=group
                         )) +
     ggplot2::xlab(title) +
     ggplot2::ylab("y") +
