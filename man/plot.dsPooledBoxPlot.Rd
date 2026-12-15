@@ -18,6 +18,9 @@ or \code{data.table}) containing pooled box plot statistics as returned by
 
 \item{ylabel}{Character string for the y-axis label. Default is
 \code{NULL}.}
+
+\item{...}{Further arguments (currently ignored; present for consistency
+with the generic \code{plot}).}
 }
 \value{
 A \code{ggplot} object.

@@ -67,7 +67,9 @@ useful when the same aggregate function should be evaluated by groups on all
 connected DataSHIELD servers.
 }
 \examples{
-if (require(DSLite) && require(dsBase)) {
+if (require(DSLite, quietly = TRUE) &&
+    require(dsBase, quietly = TRUE) &&
+    require(dsApply, quietly = TRUE)) {
 data('CNSIM1')
 data('CNSIM2')
 
@@ -108,14 +110,14 @@ logindata <- builder$build()
 
 # do login and table assignment
 cur_conn <- DSI::datashield.login(logindata)
-datashield.assign.table(cur_conn, 'pooled', table = list(server1='table1', server2='table2'))
+DSI::datashield.assign.table(cur_conn, 'pooled', table = list(server1='table1', server2='table2'))
 
 # unstratified
 ds.tapplyAggregateMethod(
   X.name = "pooled$LAB_TRIG",
   FUN.name = "meanDS",
   checks = FALSE,
-  array2DF = T,
+  array2DF = TRUE,
   datasources = cur_conn
 )
 
@@ -125,7 +127,7 @@ ds.tapplyAggregateMethod(
   INDEX.names = "pooled$GENDER",
   FUN.name = c("meanDS","varDS"),
   checks = FALSE,
-  array2DF = T,
+  array2DF = TRUE,
   datasources = cur_conn
 )
 
@@ -143,10 +145,12 @@ res <- ds.tapplyAggregateMethod(
   checks = FALSE,
   datasources = cur_conn
 )
-#poolMeanDS(res) gives wrong results but should return an error, because the structure is not as expected
+# poolMeanDS(res) would be wrong here: structure not as expected
 poolDS(res)
 
-lapply( res, function(x) {lapply(x, array2DF)}) # same output as ds.tapplyAggregateMethod with array2DF = TRUE
+lapply(res, function(x) lapply(x, array2DF)) # = array2DF = TRUE
+
+DSI::datashield.logout(cur_conn)
 }
 
 }
