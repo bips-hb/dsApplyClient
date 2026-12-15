@@ -159,14 +159,23 @@ plot.dsPooledBoxPlot <- function(x, xlabel = NULL, ylabel = NULL, ...) {
   has_group1 <- "group" %in% names(data)
   has_group2 <- "group2" %in% names(data)
 
+  mapping <- ggplot2::aes(x = .data$variable, lower = .data$lower,
+                          upper = .data$upper, ymin = .data$ymin,
+                          ymax = .data$ymax, middle = .data$middle)
+  if (has_group1) mapping$fill <- quote(.data$group)
+
   pl <- ggplot2::ggplot(data) +
-    ggplot2::geom_boxplot(stat = "identity",
-                          ggplot2::aes(x=.data$variable, lower=.data$lower,
-                                      upper=.data$upper, ymin=.data$ymin,
-                                      ymax=.data$ymax, middle=.data$middle,
-                                      fill = .data$group # if (!has_group1) NULL else group
-                                      ))
-  if (has_group2) pl <- pl + ggplot2::facet_wrap(~ group2)
+    ggplot2::geom_boxplot(stat = "identity", mapping=mapping
+                          # mapping = ggplot2::aes(x=.data$variable,
+                          #                        lower=.data$lower,
+                          #                        upper=.data$upper,
+                          #                        ymin=.data$ymin,
+                          #                        ymax=.data$ymax,
+                          #                        middle=.data$middle,
+                          #                        fill = .data$group # if (!has_group1) NULL else group
+                          #               )
+                          )
+  if (has_group2) pl <- pl + ggplot2::facet_wrap(ggplot2::vars(.data$group2)) #ggplot2::facet_wrap(~ group2)
   if (has_group1) pl <- pl + ggplot2::scale_fill_brewer(name = "Group")
   if (!is.null(xlabel)) pl <- pl + ggplot2::xlab(xlabel)
   if (!is.null(ylabel)) pl <- pl + ggplot2::ylab(ylabel)
