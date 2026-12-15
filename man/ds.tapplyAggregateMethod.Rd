@@ -67,11 +67,11 @@ useful when the same aggregate function should be evaluated by groups on all
 connected DataSHIELD servers.
 }
 \examples{
-if (require(DSLite, quietly = TRUE) &&
-    require(dsBase, quietly = TRUE) &&
-    require(dsApply, quietly = TRUE)) {
-data('CNSIM1')
-data('CNSIM2')
+if (requireNamespace("DSLite", quietly = TRUE) &&
+    requireNamespace("dsBase", quietly = TRUE) &&
+    requireNamespace("dsApply", quietly = TRUE)) {
+data('CNSIM1', package = "DSLite")
+data('CNSIM2', package = "DSLite")
 
 # build a DSLite server with the datasets inside
 dslite.server1 <- DSLite::newDSLiteServer(tables=list(table1=CNSIM1))
