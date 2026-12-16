@@ -120,7 +120,7 @@
 #'   datasources = cur_conn
 #' )
 #' # poolMeanDS(res) would be wrong here: structure not as expected
-#' poolDS(res)
+#' pool(res)
 #'
 #' lapply(res, function(x) lapply(x, array2DF)) # = array2DF = TRUE
 #'
