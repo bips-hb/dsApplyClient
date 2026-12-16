@@ -9,7 +9,6 @@ export(pool)
 export(poolBoxPlot)
 export(poolBySumDS)
 export(poolByUniqueDS)
-export(poolDS)
 export(poolHistogramDS1)
 export(poolHistogramDS2)
 export(poolIsValidDS)
@@ -17,10 +16,8 @@ export(poolMeanDS)
 export(poolQuantileMeanDS)
 export(poolTable1DDS)
 export(poolVarDS)
-export(preprocessBoxPlot)
 importFrom(DSI,
   datashield.aggregate,
-  datashield.assign.expr,
   datashield.connections_find
 )
 importFrom(data.table,

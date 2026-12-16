@@ -4,7 +4,11 @@
 \alias{poolTable1DDS}
 \title{Pool one-dimensional DataSHIELD table results across servers}
 \usage{
-poolTable1DDS(pool_res = NULL, warningMessage = TRUE)
+poolTable1DDS(
+  pool_res = NULL,
+  type = c("combined", "split", "both"),
+  warningMessage = TRUE
+)
 }
 \arguments{
 \item{pool_res}{A non-empty list. Each element should be a server-side table

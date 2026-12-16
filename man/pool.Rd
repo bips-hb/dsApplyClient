@@ -2,19 +2,9 @@
 % Please edit documentation in R/poolDS.R
 \name{pool}
 \alias{pool}
-\alias{poolDS}
 \title{Pool server results}
 \usage{
 pool(
-  res,
-  poolFuns = list(MeanDS = "poolMeanDS", VarDS = "poolVarDS", QuantileMeanDS =
-    "poolQuantileMeanDS", NumNaDS = "poolBySumDS", HistogramDS1 = "poolHistogramDS1",
-    HistogramDS2 = "poolHistogramDS2", Table1DDS = "poolTable1DDS", IsValidDS =
-    "poolIsValidDS", Length = "poolBySumDS", ClassDS = "poolByUniqueDS"),
-  extras = list(poolQuantileMeanDS = c("Length", "NumNaDS"))
-)
-
-poolDS(
   res,
   poolFuns = list(MeanDS = "poolMeanDS", VarDS = "poolVarDS", QuantileMeanDS =
     "poolQuantileMeanDS", NumNaDS = "poolBySumDS", HistogramDS1 = "poolHistogramDS1",

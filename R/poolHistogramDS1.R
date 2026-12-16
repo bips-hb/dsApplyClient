@@ -22,15 +22,72 @@
 #' poolHistogramDS1(res)
 #'
 #' @export
-poolHistogramDS1 <- function(ranges){
+poolHistogramDS1 <- function(server_results){
 
-  # list to matrix
-  ranges_mat <- do.call(rbind, ranges)
-  colnames(ranges_mat) <- c("min", "max")
+  if (!is.list(server_results) || length(server_results) == 0L) {
+    stop("server_results must be a non-empty list", call. = FALSE)
+  }
 
-  # get global range
-  ranges_global <- c(min(ranges_mat[,"min"], na.rm=TRUE), max(ranges_mat[,"max"], na.rm=TRUE))
-  names(ranges_global) <- c("min", "max")
+  err_elements <- c("ValidityMessage", "ok", "error", "class")
+
+  # Keep only elements that look like valid histogramDS1 outputs
+  ok_shape <- vapply(
+    server_results,
+    function(x) is.numeric(x) && length(x)==2,
+    logical(1)
+  )
+
+  # Keep only elements that look like histogramDS1 error results
+  err_shape <- vapply(
+    server_results,
+    function(x) is.list(x) && all(err_elements %in% names(x)),
+    logical(1)
+  )
+
+  Nstudies <- length(server_results)
+  ranges <- server_results[ok_shape]
+  errors <- server_results[err_shape]
+
+  # If everything is malformed, return dummy
+  if (length(ranges) + length(errors) == 0L) {
+    return(list(
+      ValidityMessage = "NO VALID SERVER RESULTS",
+      ok = FALSE
+    ))
+  }
+
+  # if ranges were returned by at east one server
+  if (length(ranges) > 0L) {
+    # list to matrix
+    ranges_mat <- do.call(rbind, ranges)
+    colnames(ranges_mat) <- c("min", "max")
+
+    # get global range
+    ranges_global <- c(min(ranges_mat[,"min"], na.rm=TRUE), max(ranges_mat[,"max"], na.rm=TRUE))
+    names(ranges_global) <- c("min", "max")
+  }
+
+  # if error structures were returned by at least one server
+  # (this is currently obsolete when using poolm as pool_one suppresses all
+  # invalid results !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! )
+  if (length(errors) > 0L) {
+    # Pool errors "ValidityMessage", "ok", "error", "class"
+    num_errors <- sum(sapply(errors, function(x) identical(x$ValidityMessage, "Errors occurred.")))
+    num_ok <- sum(sapply(errors, function(x) isTRUE(x$ok))) + length(ranges)
+    error_msgs <- unique(sapply(errors, function(x) x$error))
+    err_class <-  unique(unlist(lapply(errors, function(x) x$class)))
+
+    # Return pooled result
+    pooled_result <- list(
+      ValidityMessage = paste0('"Errors occurred." in ', num_errors, ' studies'),
+      ok = num_ok,
+      error   = error_msgs,
+      class   = err_class
+    )
+
+    if (length(ranges) > 0L) { pooled_result$result <- ranges_global }
+    return(pooled_result)
+  }
 
   return(ranges_global)
 }

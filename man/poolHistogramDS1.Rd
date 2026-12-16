@@ -4,7 +4,7 @@
 \alias{poolHistogramDS1}
 \title{Pool histogram ranges across DataSHIELD servers}
 \usage{
-poolHistogramDS1(ranges)
+poolHistogramDS1(server_results)
 }
 \arguments{
 \item{ranges}{A non-empty list. Each element should be a numeric vector or

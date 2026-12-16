@@ -39,7 +39,7 @@
 #' poolTable1DDS(pool_res)
 #'
 #' @export
-poolTable1DDS <- function(pool_res=NULL, warningMessage=TRUE){
+poolTable1DDS <- function(pool_res=NULL, type=c("combined","split","both"), warningMessage=TRUE){
 
   if (!is.list(pool_res) || length(pool_res) == 0L) {
     stop("pool_res must be a non-empty list", call. = FALSE)
@@ -107,10 +107,18 @@ poolTable1DDS <- function(pool_res=NULL, warningMessage=TRUE){
       validityValue <- "All tables are valid!"
   }
 
-  out <- list(split=list(counts=countTables, percentages=percentageTables, validity=validityValue),
-       combined=list(counts=pooledCounts, percentages=pooledPercentages, validity=validityValue))
+  # Resolves partial matches and sets "split" if omitted
+  type <- match.arg(type)
+  out <- list()
+  if (type %in% c("both", "split"))
+    out$split <- list(counts=countTables, percentages=percentageTables, validity=validityValue)
+  if (type %in% c("both", "combined"))
+    out$combined <- list(counts=pooledCounts, percentages=pooledPercentages, validity=validityValue)
+#
+#  out <- list(split=list(counts=countTables, percentages=percentageTables, validity=validityValue),
+#       combined=list(counts=pooledCounts, percentages=pooledPercentages, validity=validityValue))
 
-  class(out) <- c("dsPooledTable1D", class(out))
+  class(out) <- c("dsPooledTable1D", class(out)) # this class seems to be lost during pool()
 
   out
 }

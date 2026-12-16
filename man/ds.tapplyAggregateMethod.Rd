@@ -98,6 +98,8 @@ allowed.functions <- c(
 
 dslite.server1$option("applyDS.allowed.functions", allowed.functions)
 dslite.server2$option("applyDS.allowed.functions", allowed.functions)
+#dslite.server1$option("applyDS.allowed.functions", paste0(allowed.functions, collapse=" "))
+#dslite.server2$option("applyDS.allowed.functions", paste0(allowed.functions, collapse=" "))
 
 #dslite.server1$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
 #dslite.server2$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
