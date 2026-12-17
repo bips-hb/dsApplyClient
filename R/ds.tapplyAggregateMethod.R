@@ -68,10 +68,12 @@
 #' "dsBase::classDS"
 #' )
 #'
-#' dslite.server1$option("applyDS.allowed.functions", allowed.functions)
-#' dslite.server2$option("applyDS.allowed.functions", allowed.functions)
-#' #dslite.server1$option("applyDS.allowed.functions", paste0(allowed.functions, collapse=" "))
-#' #dslite.server2$option("applyDS.allowed.functions", paste0(allowed.functions, collapse=" "))
+#' #dslite.server1$option("applyDS.allowed.functions", allowed.functions)
+#' #dslite.server2$option("applyDS.allowed.functions", allowed.functions)
+#' dslite.server1$option("applyDS.allowed.functions",
+#'     encodeString(paste(allowed.functions, collapse = " "), quote = '"'))
+#' dslite.server2$option("applyDS.allowed.functions",
+#'     encodeString(paste(allowed.functions, collapse = " "), quote = '"'))
 #'
 #' #dslite.server1$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
 #' #dslite.server2$aggregateMethod("boxPlotGGDS", dsBase::boxPlotGGDS)
@@ -84,7 +86,8 @@
 #'
 #' # do login and table assignment
 #' cur_conn <- DSI::datashield.login(logindata)
-#' DSI::datashield.assign.table(cur_conn, 'pooled', table = list(server1='table1', server2='table2'))
+#' DSI::datashield.assign.table(cur_conn, 'pooled',
+#'     table = list(server1='table1', server2='table2'))
 #'
 #' # unstratified
 #' ds.tapplyAggregateMethod(

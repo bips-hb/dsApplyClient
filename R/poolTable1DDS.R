@@ -11,10 +11,17 @@
 #' @param pool_res A non-empty list. Each element should be a server-side table
 #'   result, where the first element is a count table and the second element is
 #'   a validity message.
-#' @param warningMessage Logical. If \code{TRUE}, print a warning message when
+#' @param type Character string specifying which results to return:
+#'   \describe{
+#'     \item{\code{"combined"}}{Pooled results across all servers (default).}
+#'     \item{\code{"split"}}{Separate results for each server.}
+#'     \item{\code{"both"}}{Both pooled and separate server results.}
+#'   }
+#' @param warningMessage Logical. If \code{TRUE}, display a warning message when
 #'   one or more server-side tables are invalid. Default is \code{TRUE}.
 #'
-#' @return A named list with elements:
+#' @return A named list of class \code{dsPooledTable1D} containing one or both
+#'   of the following elements, depending on \code{type}:
 #' \describe{
 #'   \item{split}{A list containing per-server \code{counts},
 #'     \code{percentages}, and a \code{validity} message.}
@@ -37,6 +44,8 @@
 #' )
 #'
 #' poolTable1DDS(pool_res)
+#' poolTable1DDS(pool_res, type = "split")
+#' poolTable1DDS(pool_res, type = "both")
 #'
 #' @export
 poolTable1DDS <- function(pool_res=NULL, type=c("combined","split","both"), warningMessage=TRUE){
@@ -107,7 +116,7 @@ poolTable1DDS <- function(pool_res=NULL, type=c("combined","split","both"), warn
       validityValue <- "All tables are valid!"
   }
 
-  # Resolves partial matches and sets "split" if omitted
+  # Resolves partial matches and sets "combined" if omitted
   type <- match.arg(type)
   out <- list()
   if (type %in% c("both", "split"))

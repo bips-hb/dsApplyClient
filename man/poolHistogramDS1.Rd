@@ -7,21 +7,38 @@
 poolHistogramDS1(server_results)
 }
 \arguments{
-\item{ranges}{A non-empty list. Each element should be a numeric vector or
-two-column object containing the minimum and maximum values returned by a
-server-side histogram range function.}
+\item{server_results}{A non-empty list of server-side histogram range results.
+Each element should be either a numeric vector of length two containing
+the minimum and maximum values, in that order, or an error result containing
+the elements \code{ValidityMessage}, \code{ok}, \code{error}, and
+\code{class}.}
 }
 \value{
-A named numeric vector with elements:
+If valid ranges and no recognized error results are present,
+  a named numeric vector with elements:
 \describe{
-  \item{min}{Global minimum across all servers.}
-  \item{max}{Global maximum across all servers.}
+  \item{min}{Global minimum across valid server results.}
+  \item{max}{Global maximum across valid server results.}
 }
+If recognized error results are present, a list containing:
+\describe{
+  \item{ValidityMessage}{Summary of server-side errors.}
+  \item{ok}{Number of successful server results.}
+  \item{error}{Unique server-side error messages.}
+  \item{class}{Unique classes reported by the error results.}
+  \item{result}{The pooled range, if at least one valid range is available.}
+}
+If no recognizable server results are available, a list containing
+\code{ValidityMessage} and \code{ok = FALSE} is returned.
 }
 \description{
 Pools per-server histogram ranges by computing the global minimum and maximum
 across all supplied server-side range outputs. This is intended as the first
 aggregation step before requesting server-side histograms with common breaks.
+}
+\details{
+Server-side error results are aggregated separately. Elements that match
+neither the expected range format nor the expected error structure are ignored.
 }
 \examples{
 res <- list(

@@ -15,11 +15,19 @@ poolTable1DDS(
 result, where the first element is a count table and the second element is
 a validity message.}
 
-\item{warningMessage}{Logical. If \code{TRUE}, print a warning message when
+\item{type}{Character string specifying which results to return:
+\describe{
+  \item{\code{"combined"}}{Pooled results across all servers (default).}
+  \item{\code{"split"}}{Separate results for each server.}
+  \item{\code{"both"}}{Both pooled and separate server results.}
+}}
+
+\item{warningMessage}{Logical. If \code{TRUE}, display a warning message when
 one or more server-side tables are invalid. Default is \code{TRUE}.}
 }
 \value{
-A named list with elements:
+A named list of class \code{dsPooledTable1D} containing one or both
+  of the following elements, depending on \code{type}:
 \describe{
   \item{split}{A list containing per-server \code{counts},
     \code{percentages}, and a \code{validity} message.}
@@ -52,5 +60,7 @@ pool_res <- list(
 )
 
 poolTable1DDS(pool_res)
+poolTable1DDS(pool_res, type = "split")
+poolTable1DDS(pool_res, type = "both")
 
 }

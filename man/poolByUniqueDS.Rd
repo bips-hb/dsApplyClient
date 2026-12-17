@@ -22,7 +22,7 @@ class or to collect all distinct values returned by any server.
 res <- list(server1 = "numeric", server2 = "numeric", server3 = "numeric")
 poolByUniqueDS(res)   # returns "numeric"
 
-res2 <- list(server1 = "numeric", server2 = "factor")
+res2 <- list(server1 = "numeric", server2 = "factor", server2 = "numeric")
 poolByUniqueDS(res2)  # returns c("numeric", "factor")
 
 }
