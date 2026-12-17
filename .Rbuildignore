@@ -4,3 +4,4 @@
 ^\.releaserc\.json$
 ^NEWS\.md$
 ^\.github$
+^R/poolBoxPlotDS\.R$
